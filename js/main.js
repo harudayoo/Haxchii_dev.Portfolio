@@ -3,8 +3,9 @@
   const root = document.documentElement;
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const moving = () => !!animate && !calm.matches;
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const clean = root.dataset.view === 'clean'; // the clean view keeps the words and drops the show
+  const moving = () => !!animate && !calm.matches && !clean;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches && !clean;
   const seen = (els, fn, threshold = .15) => {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); fn(e.target); } }), { threshold });
     els.forEach((el) => io.observe(el));
@@ -20,7 +21,10 @@
     if (!document.startViewTransition || calm.matches) return paint(next);
     const b = e.currentTarget.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
     const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    document.startViewTransition(() => paint(next)).ready.then(() => root.animate(
+    root.classList.add('repaint');
+    const change = document.startViewTransition(() => paint(next));
+    change.finished.finally(() => root.classList.remove('repaint'));
+    change.ready.then(() => root.animate(
       { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
       { duration: 650, easing: 'cubic-bezier(.6,0,.2,1)', pseudoElement: '::view-transition-new(root)' }));
   });
@@ -32,11 +36,11 @@
   toggle.addEventListener('click', () => menu(!document.body.classList.contains('menu-open')));
   $$('.mobile-link').forEach((a) => a.addEventListener('click', () => menu(false)));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') menu(false); });
-  let lastY = 0;
+  let lastY = scrollY;
   const onScroll = () => {
     const y = scrollY;
     nav.classList.toggle('scrolled', y > 100);
-    nav.classList.toggle('hidden', y > lastY && y > 500);
+    nav.classList.toggle('hidden', !clean && y > lastY && y > 500);
     lastY = y;
     bar.style.transform = `scaleX(${y / Math.max(root.scrollHeight - innerHeight, 1)})`;
     const now = sections.filter((s) => s.getBoundingClientRect().top < innerHeight * .4).pop();
@@ -44,6 +48,17 @@
   };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  /* Full or clean: the other view opens at the section being read */
+  const view = $('#viewToggle');
+  view.textContent = clean ? 'Full view' : 'Clean view';
+  view.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const here = $('.nav-link.active')?.hash || '';
+    location.replace(`?view=${clean ? 'full' : 'clean'}${here === '#home' ? '' : here}`);
+  });
+  view.href = `?view=${clean ? 'full' : 'clean'}`;
 
   /* Text: titles arrive letter by letter, screen readers get the whole title */
   const split = (el) => {
@@ -119,7 +134,7 @@
 
   /* The projects sit on a cylinder, and scrolling turns it */
   const work = $('#work'), grid = $('.projects-grid'), cards = $$('.project-card'), count = $('#cardNow');
-  const drum = matchMedia('(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
+  const drum = matchMedia(clean ? 'not all' : '(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
   const STEP = 27, spot = { v: 0 };
   let spinning = false;
   const goal = () => {
@@ -168,7 +183,7 @@
   const flood = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) root.dataset.ground = e.target.dataset.ground || 'open';
   }), { rootMargin: '-50% 0px -50% 0px' });
-  sections.forEach((s) => flood.observe(s));
+  if (!clean) sections.forEach((s) => flood.observe(s));
 
   /* Buttons are slightly magnetic */
   if (fine && moving()) $$('.btn').forEach((b) => {

@@ -11,9 +11,14 @@
 	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2306302f'/><path d='M14 12h11v14h14V12h11v40H39V37H25v15H14z' fill='%23ff6a45'/></svg>">
 	<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="style.css?v=20261227">
+	<link rel="stylesheet" href="style.css?v=20261227b">
 	<script>
 		document.documentElement.dataset.theme = localStorage.getItem('themeChoice') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+		{
+			const asked = new URLSearchParams(location.search).get('view');
+			if (asked === 'clean' || asked === 'full') localStorage.setItem('viewChoice', asked);
+			document.documentElement.dataset.view = localStorage.getItem('viewChoice') === 'clean' ? 'clean' : 'full';
+		}
 	</script>
 </head>
 
@@ -31,6 +36,7 @@
 				<li><a href="#home" class="nav-link">Home</a></li><li><a href="#pipeline" class="nav-link">Pipeline</a></li><li><a href="#work" class="nav-link">Work</a></li><li><a href="#ventures" class="nav-link">Companies</a></li><li><a href="#about" class="nav-link">About</a></li><li><a href="#contact" class="nav-link">Contact</a></li>
 			</ul>
 			<div class="nav-actions">
+				<a class="view-toggle" id="viewToggle" href="?view=clean">Clean view</a>
 				<button class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark"><span></span></button>
 				<button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 			</div>
@@ -63,7 +69,7 @@
 		<section id="pipeline" class="pipeline">
 			<div class="container">
 				<h2 class="section-title">Agents don't get to say "done"</h2>
-				<p class="lead">This is <a href="https://github.com/harudayoo/IPTCVD-Pipeline" target="_blank" rel="noopener">IPTCVD</a>, the pipeline I designed for Claude Code. Each phase ends at a gate, and a gate only opens for evidence. Send a feature through, or try to cheat.</p>
+				<p class="lead">This is <a href="https://github.com/harudayoo/IPTCVD-Pipeline" target="_blank" rel="noopener">IPTCVD</a>, the pipeline I designed for Claude Code. Each phase ends at a gate, and a gate only opens for evidence.<span class="full-only"> Send a feature through, or try to cheat.</span></p>
 				<div class="sim" id="sim">
 					<div class="sim-bar">
 						<button class="btn btn-primary" id="simRun">Run a feature</button>
@@ -112,7 +118,7 @@
 						<ol class="log" id="simLog" aria-hidden="true"></ol>
 						<p class="sim-status" id="simStatus" role="status"></p>
 					</div>
-					<p class="note">A simulation of the 24-agent setup. The real gates are shell hooks that run on every tool call.</p>
+					<p class="note"><span class="full-only">A simulation of the 24-agent setup. </span>The real gates are shell hooks that run on every tool call.</p>
 				</div>
 				<ul class="facts">
 					<li class="reveal"><strong data-count="8">8</strong> hooks stand between an agent and the code</li>

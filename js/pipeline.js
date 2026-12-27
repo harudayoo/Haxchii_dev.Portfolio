@@ -1,7 +1,7 @@
 /* The pipeline simulator: a small model of how IPTCVD moves a feature. */
 (() => {
   const root = document.getElementById('sim');
-  if (!root || !window.anime) return;
+  if (!root || !window.anime || document.documentElement.dataset.view === 'clean') return;
   const { animate, stagger } = anime;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const phases = [...root.querySelectorAll('.phase')];

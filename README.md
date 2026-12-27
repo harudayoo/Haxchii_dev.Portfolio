@@ -8,6 +8,7 @@ A single page about how I build software with AI agents, and what I've built. It
 - **A pipeline you can run.** A simulation of [IPTCVD](https://github.com/harudayoo/IPTCVD-Pipeline), my delivery pipeline for coding agents. Send a feature through six gated phases, or try to skip the tests and watch the hooks refuse.
 - **A drum of projects.** On larger screens the projects sit on a 3D cylinder that turns as you scroll. Smaller screens get a plain stack.
 - **Colour that follows the section.** Each part of the page has its own ground colour, and the particles change with it.
+- **A clean view.** The switch at the top right drops the particles, the drum and the colours, and leaves the same words in one column. It has its own address, `?view=clean`, and the page remembers the choice.
 - **Light and dark themes.** The page follows your system until you choose.
 
 If a device asks for less motion, the animation stays off. Without WebGL the portrait is a normal image and everything stays readable.

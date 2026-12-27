@@ -2,6 +2,7 @@
    Every point stores a place in four shapes. Scrolling picks two neighbouring
    shapes and the vertex shader flies each point from one to the other. */
 (() => {
+  if (document.documentElement.dataset.view === 'clean') return;
   const canvas = document.getElementById('field');
   const anchors = [...document.querySelectorAll('[data-shape]')];
   const photo = document.querySelector('.hero-image');
@@ -60,7 +61,7 @@
     c.rgb = mix(c.rgb, accent, clamp(push*.9 + air*.8 + (1.-s), 0., 1.));
     c.a *= mix(1., .4, air)*mix(.35, 1., s);
     gl_Position = vec4(p.x/view.x*2.-1., 1.-p.y/view.y*2., 0., 1.);
-    float grid = box[0].z*2./side*1.5;
+    float grid = box[0].z*2./side*1.7;
     float loose = 1.5 + rnd.x*1.1;
     float w0 = (from==0 ? 1.-t : 0.) + (to==0 ? t : 0.);
     gl_PointSize = max(1., mix(loose*p.z, grid*p.z, min(w0,1.)*s))*dpr;
