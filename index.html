@@ -3,766 +3,326 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Harold Daniel Cayan | Full Stack Developer</title>
-	<meta name="description" content="Harold Daniel S. Cayan - Full Stack Developer and Founder of Galapagos Systems Inc. and HCPC Technologies. Building web and mobile applications for any industry. Based in Davao City, Philippines.">
-	<meta name="keywords" content="Full Stack Developer, Web Developer, App Developer, Galapagos Systems Inc., HCPC Technologies, React, Angular, Vue.js, Laravel, Node.js, Python, Davao City, Philippines">
+	<title>Harold Daniel Cayan | AI Engineer &amp; Full Stack Developer</title>
+	<meta name="description" content="Harold Daniel Cayan builds production software with AI agents, and the engineering system that keeps them honest. Founder of Galapagos Systems Inc. and HCPC Technologies, Davao City, Philippines.">
 	<meta name="author" content="Harold Daniel S. Cayan">
-
-	<!-- Favicon -->
-	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>H</text></svg>">
-
-	<!-- Google Fonts -->
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-	<!-- Font Awesome -->
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-	<!-- Custom CSS -->
-	<link rel="stylesheet" href="style.css?v=20261016b">
+	<meta property="og:title" content="Harold Daniel Cayan, AI engineer">
+	<meta property="og:description" content="Production software built with AI agents, enforced gates and evidence.">
+	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2306302f'/><path d='M14 12h11v14h14V12h11v40H39V37H25v15H14z' fill='%23ff6a45'/></svg>">
+	<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="style.css?v=20261227b">
+	<script>
+		document.documentElement.dataset.theme = localStorage.getItem('themeChoice') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+		{
+			const asked = new URLSearchParams(location.search).get('view');
+			if (asked === 'clean' || asked === 'full') localStorage.setItem('viewChoice', asked);
+			document.documentElement.dataset.view = localStorage.getItem('viewChoice') === 'clean' ? 'clean' : 'full';
+		}
+	</script>
 </head>
 
 <body>
-	<!-- Loading Screen -->
-	<div class="loader" id="loader">
-		<div class="loader-content">
-			<div class="loader-logo">H</div>
-		</div>
-		<div class="loader-credit">By Haxchii_dev</div>
-	</div>
+	<a class="skip" href="#main">Skip to content</a>
+	<div class="progress" aria-hidden="true"></div>
+	<canvas id="field" aria-hidden="true"></canvas>
+	<div class="cursor-dot" aria-hidden="true"></div>
+	<div class="cursor-outline" aria-hidden="true"></div>
 
-	<!-- Cursor follower -->
-	<div class="cursor-dot"></div>
-	<div class="cursor-outline"></div>
-
-	<!-- Navigation -->
-	<nav class="nav">
+	<nav class="nav" aria-label="Main">
 		<div class="nav-container">
-			<a href="#home" class="nav-logo">
-				<span class="logo-text">H</span>
-			</a>
+			<a href="#home" class="nav-logo" aria-label="Harold Cayan, home">HC</a>
 			<ul class="nav-menu">
-				<li><a href="#home" class="nav-link active">Home</a></li>
-				<li><a href="#about" class="nav-link">About</a></li>
-				<li><a href="#ventures" class="nav-link">Ventures</a></li>
-				<li><a href="#work" class="nav-link">Work</a></li>
-				<li><a href="#contact" class="nav-link">Contact</a></li>
+				<li><a href="#home" class="nav-link">Home</a></li><li><a href="#pipeline" class="nav-link">Pipeline</a></li><li><a href="#work" class="nav-link">Work</a></li><li><a href="#ventures" class="nav-link">Companies</a></li><li><a href="#about" class="nav-link">About</a></li><li><a href="#contact" class="nav-link">Contact</a></li>
 			</ul>
 			<div class="nav-actions">
-				<button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-					<i class="fas fa-sun"></i>
-					<i class="fas fa-moon"></i>
-				</button>
-				<button class="nav-toggle" aria-label="Toggle menu">
-					<span></span>
-					<span></span>
-				</button>
+				<a class="view-toggle" id="viewToggle" href="?view=clean">Clean view</a>
+				<button class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark"><span></span></button>
+				<button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 			</div>
 		</div>
 	</nav>
-
-	<!-- Mobile Menu Overlay -->
 	<div class="mobile-menu">
-		<ul class="mobile-menu-list">
-			<li><a href="#home" class="mobile-link">Home</a></li>
-			<li><a href="#about" class="mobile-link">About</a></li>
-			<li><a href="#ventures" class="mobile-link">Ventures</a></li>
-			<li><a href="#work" class="mobile-link">Work</a></li>
-			<li><a href="#contact" class="mobile-link">Contact</a></li>
-		</ul>
+		<ul><li><a href="#home" class="mobile-link">Home</a></li><li><a href="#pipeline" class="mobile-link">Pipeline</a></li><li><a href="#work" class="mobile-link">Work</a></li><li><a href="#ventures" class="mobile-link">Companies</a></li><li><a href="#about" class="mobile-link">About</a></li><li><a href="#contact" class="mobile-link">Contact</a></li></ul>
 	</div>
 
-	<main>
-		<!-- Hero Section -->
+	<main id="main">
 		<section id="home" class="hero">
-			<div class="hero-content">
+			<div class="container hero-content">
 				<div class="hero-text">
-					<p class="hero-greeting">Hello, I'm</p>
-					<h1 class="hero-name">Harold Daniel<br><span class="highlight">Cayan</span></h1>
-					<p class="hero-title">Full Stack Developer &amp; Founder</p>
-					<p class="hero-description">
-						I build enterprise-grade web and mobile applications for businesses in any industry.
-						Founder of Galapagos Systems Inc. and HCPC Technologies.
-					</p>
+					<h1 class="hero-name"><span>Harold</span> <span>Daniel</span> <span>Cayan</span></h1>
+					<p class="hero-title">AI engineer, full stack developer, founder.</p>
+					<p class="hero-description">I build production software with AI agents, and the engineering system that keeps those agents honest.</p>
 					<div class="hero-cta">
-						<a href="#work" class="btn btn-primary">View Projects</a>
-						<a href="#contact" class="btn btn-outline">Get in Touch</a>
+						<a href="#pipeline" class="btn btn-primary">See how I work</a>
+						<a href="#contact" class="btn btn-outline">Start a project</a>
 					</div>
 				</div>
-				<div class="hero-visual">
-					<div class="hero-image-wrapper">
-						<img src="images/img.jpg" alt="Harold Daniel Cayan" class="hero-image">
-						<div class="hero-image-bg"></div>
-					</div>
-					<div class="hero-stats">
-						<div class="stat">
-							<span class="stat-number">2+</span>
-							<span class="stat-label">Years Exp</span>
-						</div>
-						<div class="stat">
-							<span class="stat-number">10+</span>
-							<span class="stat-label">Projects</span>
-						</div>
-						<div class="stat">
-							<span class="stat-number">2</span>
-							<span class="stat-label">Companies</span>
-						</div>
-					</div>
+				<div class="hero-visual" data-shape="portrait">
+					<img src="images/img.jpg" width="1788" height="1788" alt="Harold Daniel Cayan" class="hero-image">
 				</div>
-			</div>
-			<div class="hero-scroll">
-				<span>Scroll</span>
-				<div class="scroll-line"></div>
 			</div>
 		</section>
 
-		<!-- About Section -->
+		<div class="marquee" aria-hidden="true"><div><span>Agent graphs</span><span>Enforced gates</span><span>Red before green</span><span>Code graphs</span><span>Evidence, not promises</span><span>Full stack</span><span>Agent graphs</span><span>Enforced gates</span><span>Red before green</span><span>Code graphs</span><span>Evidence, not promises</span><span>Full stack</span></div></div>
+
+		<section id="pipeline" class="pipeline">
+			<div class="container">
+				<h2 class="section-title">Agents don't get to say "done"</h2>
+				<p class="lead">This is <a href="https://github.com/harudayoo/IPTCVD-Pipeline" target="_blank" rel="noopener">IPTCVD</a>, the pipeline I designed for Claude Code. Each phase ends at a gate, and a gate only opens for evidence.<span class="full-only"> Send a feature through, or try to cheat.</span></p>
+				<div class="sim" id="sim">
+					<div class="sim-bar">
+						<button class="btn btn-primary" id="simRun">Run a feature</button>
+						<button class="btn btn-outline" id="simSkip">Try to skip the tests</button>
+					</div>
+					<ol class="phases">
+					<li class="phase">
+						<span class="gate" aria-hidden="true"></span>
+						<h3>Idea</h3>
+						<ul><li class="agent">product-analyst</li><li class="agent">ux-researcher</li></ul>
+						<p>A problem file</p>
+					</li>
+					<li class="phase">
+						<span class="gate" aria-hidden="true"></span>
+						<h3>Plan</h3>
+						<ul><li class="agent">system-architect</li><li class="agent">data-architect</li><li class="agent">api-designer</li><li class="agent">ui-designer</li><li class="agent">security-architect</li><li class="agent">devops-planner</li><li class="agent critic">red-team-critic</li></ul>
+						<p>Critique answered</p>
+					</li>
+					<li class="phase">
+						<span class="gate" aria-hidden="true"></span>
+						<h3>Test</h3>
+						<ul><li class="agent">test-designer</li><li class="agent">a11y-perf-budgeter</li></ul>
+						<p>A failing run</p>
+					</li>
+					<li class="phase">
+						<span class="gate" aria-hidden="true"></span>
+						<h3>Create</h3>
+						<ul><li class="agent">backend-engineer</li><li class="agent">frontend-engineer</li><li class="agent">db-engineer</li><li class="agent">infra-engineer</li></ul>
+						<p>That run, passing</p>
+					</li>
+					<li class="phase">
+						<span class="gate" aria-hidden="true"></span>
+						<h3>Verify</h3>
+						<ul><li class="agent">code-reviewer</li><li class="agent">security-auditor</li><li class="agent">qa-runner</li><li class="agent">perf-a11y-auditor</li><li class="agent">seo-auditor</li></ul>
+						<p>Reports on file</p>
+					</li>
+					<li class="phase">
+						<span class="gate" aria-hidden="true"></span>
+						<h3>Document</h3>
+						<ul><li class="agent">doc-writer</li><li class="agent">memory-curator</li><li class="agent">report-generator</li></ul>
+						<p>Maps rebuilt</p>
+					</li>
+					</ol>
+					<span class="packet" aria-hidden="true"></span>
+					<div class="sim-foot">
+						<ol class="log" id="simLog" aria-hidden="true"></ol>
+						<p class="sim-status" id="simStatus" role="status"></p>
+					</div>
+					<p class="note"><span class="full-only">A simulation of the 24-agent setup. </span>The real gates are shell hooks that run on every tool call.</p>
+				</div>
+				<ul class="facts">
+					<li class="reveal"><strong data-count="8">8</strong> hooks stand between an agent and the code</li>
+					<li class="reveal"><strong data-count="247">247</strong> checks on those hooks, bypass attempts included</li>
+					<li class="reveal"><strong data-count="35">35</strong> known defects put back on purpose, and all 35 caught</li>
+				</ul>
+			</div>
+		</section>
+
+		<section id="graphs" class="graphs" data-ground="lagoon">
+			<div class="container split">
+				<div class="shape-stage" data-shape="graph" aria-hidden="true"></div>
+				<div>
+					<h2 class="section-title">Graphs, not guesswork</h2>
+					<p class="lead">An agent starts every task knowing nothing. I give it graphs to walk, so it doesn't have to re-read the whole codebase.</p>
+					<dl class="graph-list">
+						<div class="reveal"><dt>Execution graph</dt><dd>Agents joined by gated steps. It decides who runs next, what runs in parallel, and what evidence unlocks the way forward.</dd></div>
+						<div class="reveal"><dt>Code graph</dt><dd>Symbols and how they connect, parsed from the source. It answers "what already does this?" and "what breaks if I change it?"</dd></div>
+						<div class="reveal"><dt>Knowledge graph</dt><dd>Notes linked to the files they describe. Each one remembers the exact code it was checked against, so stale notes give themselves away.</dd></div>
+					</dl>
+				</div>
+			</div>
+		</section>
+
+		<section id="work" class="work" data-ground="reef">
+			<div class="stage">
+				<div class="container stage-head">
+					<h2 class="section-title">Things I've built</h2>
+					<p class="stage-count" aria-hidden="true"><b id="cardNow">1</b> of 11</p>
+				</div>
+				<div class="projects-grid">
+				<article class="project-card crab">
+					<svg class="art" viewBox="0 0 320 200" aria-hidden="true"><path class="ln" d="M60 100L130 30"/><path class="ln" d="M130 30L200 100"/><path class="ln" d="M60 100L130 65"/><path class="ln" d="M130 65L200 100"/><path class="ln" d="M60 100L130 100"/><path class="ln" d="M130 100L200 100"/><path class="ln" d="M60 100L130 135"/><path class="ln" d="M130 135L200 100"/><path class="ln" d="M60 100L130 170"/><path class="ln" d="M130 170L200 100"/><path class="ln" d="M200 100L275 100"/><circle class="dot" cx="130" cy="30" r="8"/><circle class="dot" cx="130" cy="65" r="8"/><circle class="dot" cx="130" cy="100" r="8"/><circle class="dot" cx="130" cy="135" r="8"/><circle class="dot" cx="130" cy="170" r="8"/><circle class="dot" cx="60" cy="100" r="14"/><circle class="dot" cx="200" cy="100" r="14"/><circle class="dot" cx="275" cy="100" r="20"/></svg>
+					<div>
+						<h3>IPTCVD</h3>
+						<p>A governed delivery pipeline for Claude Code. It installs a team of up to 24 agents and a set of shell hooks that decide when code may be written.</p>
+						<p class="tech">Shell, agents, hooks, MCP</p>
+						<a href="https://github.com/harudayoo/IPTCVD-Pipeline" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a>
+					</div>
+				</article>
+				<article class="project-card reef">
+					<svg class="art" viewBox="0 0 320 200" aria-hidden="true"><path class="ln" d="M40 50L150 25L280 60L265 170L60 180Z"/><path class="ln" d="M150 25L160 177"/><path class="ln" d="M50 112L272 118"/><path class="ln" d="M212 42L215 174"/><path class="ln" d="M105 35L108 179"/><circle class="dot" cx="130" cy="75" r="9"/><circle class="dot" cx="188" cy="145" r="9"/><circle class="dot" cx="240" cy="88" r="13"/><circle class="dot" cx="78" cy="146" r="7"/></svg>
+					<div>
+						<h3>Realty platform</h3>
+						<p>The Galapagos core for realty companies: lots, buyers, billing, agents, payouts and maps in 13 modules, with each client's changes kept separate.</p>
+						<p class="tech">Laravel 13, React 19, PostGIS</p>
+						<span class="private">Private project</span>
+					</div>
+				</article>
+				<article class="project-card booby">
+					<svg class="art" viewBox="0 0 320 200" aria-hidden="true"><path class="ln" d="M160.1 26.0L203.4 159.9"/><path class="ln" d="M230.4 77.2L116.5 159.8"/><path class="ln" d="M203.4 159.9L89.6 77.1"/><path class="ln" d="M116.5 159.8L160.1 26.0"/><path class="ln" d="M89.6 77.1L230.4 77.2"/><circle class="dot" cx="160.1" cy="26.0" r="11"/><circle class="dot" cx="230.4" cy="77.2" r="11"/><circle class="dot" cx="203.4" cy="159.9" r="11"/><circle class="dot" cx="116.5" cy="159.8" r="11"/><circle class="dot" cx="89.6" cy="77.1" r="11"/><circle class="dot" cx="160" cy="100" r="18"/></svg>
+					<div>
+						<h3>Phoniphaleia</h3>
+						<p>Web voting that counts ballots without opening them, using Paillier homomorphic encryption, zero-knowledge proofs and Shamir secret sharing.</p>
+						<p class="tech">Flask, Next.js, Circom, PostgreSQL</p>
+						<a href="https://github.com/harudayoo/phoniphaleia-vs" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a>
+					</div>
+				</article>
+				<article class="project-card sand">
+					<svg class="art" viewBox="0 0 320 200" aria-hidden="true"><path class="ln" d="M200 25A78 78 0 1 0 200 175A60 60 0 1 1 200 25Z"/><circle class="dot" cx="225" cy="60" r="6"/><circle class="dot" cx="255" cy="100" r="9"/><circle class="dot" cx="230" cy="140" r="5"/></svg>
+					<div>
+						<h3>Luna</h3>
+						<p>HR in one place: time, leave, payroll, payslips and analytics, with passkey sign-in and live updates.</p>
+						<p class="tech">Laravel, React, Reverb, Anime.js</p>
+						<a href="https://github.com/harudayoo/Luna" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a>
+					</div>
+				</article>
+				<article class="project-card foam">
+					<svg class="art" viewBox="0 0 320 200" aria-hidden="true"><path class="ln" d="M30 60q35 -26 70 0t70 0t70 0t40 -4"/><path class="ln" d="M40 88q35 -26 70 0t70 0t70 0t40 -4"/><path class="ln" d="M50 116q35 -26 70 0t70 0t70 0t40 -4"/><path class="ln" d="M60 144q35 -26 70 0t70 0t70 0t40 -4"/><circle class="dot" cx="262" cy="42" r="16"/></svg>
+					<div>
+						<h3>DRMD-ECT</h3>
+						<p>Cash-assistance payroll for disaster victims across the Davao Region, with beneficiary tracking and reporting.</p>
+						<p class="tech">Laravel, Vue, MySQL</p>
+						<a href="https://github.com/harudayoo/DRMD-ECT-System" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a>
+					</div>
+				</article>
+				<article class="project-card reef">
+					<svg class="art" viewBox="0 0 320 200" aria-hidden="true"><path class="ln" d="M40 150L90 110L130 130L180 60L225 90L285 35"/><path class="ln" d="M40 165H285"/><circle class="dot" cx="90" cy="110" r="7"/><circle class="dot" cx="180" cy="60" r="7"/><circle class="dot" cx="285" cy="35" r="13"/></svg>
+					<div>
+						<h3>Market tracker</h3>
+						<p>A Chrome extension that compares a seller's listings with live market prices and sends an alert when one drifts.</p>
+						<p class="tech">TypeScript, Manifest V3, Vitest</p>
+						<span class="private">Private project</span>
+					</div>
+				</article>
+				<article class="project-card crab">
+					<svg class="art" viewBox="0 0 320 200" aria-hidden="true"><circle class="ln" cx="160" cy="100" r="24"/><circle class="ln" cx="160" cy="100" r="46"/><circle class="ln" cx="160" cy="100" r="68"/><circle class="ln" cx="160" cy="100" r="90"/><circle class="dot" cx="160" cy="100" r="11"/></svg>
+					<div>
+						<h3>Axiomify</h3>
+						<p>Invisible image watermarks, hidden with spread-spectrum steganography, that prove who made a picture.</p>
+						<p class="tech">Django, Next.js, Three.js</p>
+						<span class="private">Private project</span>
+					</div>
+				</article>
+				<article class="project-card foam">
+					<svg class="art" viewBox="0 0 320 200" aria-hidden="true"><path class="ln" d="M70 40H230"/><path class="ln" d="M70 70H190"/><path class="ln" d="M70 100H250"/><path class="ln" d="M70 130H170"/><path class="ln" d="M70 165H250"/><circle class="dot" cx="250" cy="165" r="12"/><circle class="dot" cx="50" cy="40" r="5"/><circle class="dot" cx="50" cy="70" r="5"/><circle class="dot" cx="50" cy="100" r="5"/><circle class="dot" cx="50" cy="130" r="5"/></svg>
+					<div>
+						<h3>Paul-AWS</h3>
+						<p>Payroll for an air and water company in Davao, with PDF, Word and Excel exports.</p>
+						<p class="tech">Laravel, Vue, Inertia</p>
+						<a href="https://github.com/harudayoo/Paul-AWS" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a>
+					</div>
+				</article>
+				<article class="project-card booby">
+					<svg class="art" viewBox="0 0 320 200" aria-hidden="true"><path class="ln" d="M160 20L235 50V105Q230 155 160 182Q90 155 85 105V50Z"/><path class="ln" d="M128 102L152 126L196 76"/></svg>
+					<div>
+						<h3>SafeLagay</h3>
+						<p>A security-focused web app with modern authentication and careful data handling.</p>
+						<p class="tech">Next.js, TypeScript, Prisma</p>
+						<span class="private">Private project</span>
+					</div>
+				</article>
+				<article class="project-card sand">
+					<svg class="art" viewBox="0 0 320 200" aria-hidden="true"><path class="ln" d="M70 50V170"/><path class="ln" d="M95 35V170"/><path class="ln" d="M120 60V170"/><path class="ln" d="M145 40V170"/><path class="ln" d="M185 52V170"/><path class="ln" d="M215 165L245 55"/><path class="ln" d="M45 172H280"/><circle class="dot" cx="70" cy="38" r="6"/><circle class="dot" cx="145" cy="28" r="6"/><circle class="dot" cx="248" cy="44" r="9"/></svg>
+					<div>
+						<h3>Library lending</h3>
+						<p>Loans, returns and overdue tracking with live WebSocket updates and queued email.</p>
+						<p class="tech">Laravel, React, Reverb</p>
+						<a href="https://github.com/harudayoo/Eversun-React-CRUD" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a>
+					</div>
+				</article>
+				<article class="project-card reef">
+					<svg class="art" viewBox="0 0 320 200" aria-hidden="true"><path class="ln" d="M70 40H180V170H70Z"/><path class="ln" d="M125 40V170"/><path class="ln" d="M215 80q22 22 0 45"/><path class="ln" d="M235 65q38 38 0 76"/><path class="ln" d="M255 50q54 54 0 107"/><circle class="dot" cx="200" cy="103" r="8"/><circle class="dot" cx="113" cy="105" r="5"/><circle class="dot" cx="137" cy="105" r="5"/></svg>
+					<div>
+						<h3>IR cabinet</h3>
+						<p>A smart cabinet that opens by infrared remote, where the code meets real hardware.</p>
+						<p class="tech">C++, Arduino</p>
+						<a href="https://github.com/harudayoo/Arduino-IR-Cabinet" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a>
+					</div>
+				</article>
+				</div>
+			</div>
+		</section>
+
+		<section id="ventures" class="ventures" data-ground="sand">
+			<div class="container split flip">
+				<div>
+					<h2 class="section-title">Two companies</h2>
+					<article class="venture reveal">
+						<h3>Galapagos Systems Inc.</h3>
+						<p>Web and mobile software for real estate, construction, sales and any other business that has outgrown its spreadsheets. The realty platform comes first, and a sales system for small shops is next.</p>
+						<a class="btn btn-primary" href="mailto:harolddaniel.dev@gmail.com?subject=Project%20inquiry%20for%20Galapagos%20Systems">Start a project</a>
+					</article>
+					<article class="venture reveal">
+						<h3>HCPC Technologies</h3>
+						<p>My technology venture, built and run solo, from the business side to product direction and engineering.</p>
+					</article>
+				</div>
+				<div class="shape-stage" data-shape="island" aria-hidden="true"></div>
+			</div>
+		</section>
+
 		<section id="about" class="about">
 			<div class="container">
-				<div class="section-header">
-					<span class="section-label">01</span>
-					<h2 class="section-title">About Me</h2>
-				</div>
-
-				<div class="about-content">
-					<div class="about-text">
-						<p class="about-intro">
-							I'm a <strong>Full Stack Developer</strong> and <strong>IT Specialist</strong> based in Davao City, Philippines.
-							I graduated <strong>Cum Laude</strong> with a BS in Information Technology, majoring in Information Security
-							from the University of Southeastern Philippines.
-						</p>
-						<p>
-							With professional experience at Eversun Software Corporation and DSWD Region XI, I specialize in building
-							secure, scalable web applications. I'm the sole founder of <strong>Galapagos Systems Inc.</strong>, where I
-							take on web and app development for clients in real estate, construction, sales, and beyond, and of
-							<strong>HCPC Technologies</strong>.
-						</p>
-						<div class="about-details">
-							<div class="detail">
-								<span class="detail-label">Location</span>
-								<span class="detail-value">Davao City, PH</span>
-							</div>
-							<div class="detail">
-								<span class="detail-label">Education</span>
-								<span class="detail-value">BS IT - Information Security</span>
-							</div>
-							<div class="detail">
-								<span class="detail-label">Focus</span>
-								<span class="detail-value">Web &amp; App Development</span>
-							</div>
-						</div>
+				<h2 class="section-title">About me</h2>
+				<div class="split top">
+					<div class="about-text reveal">
+						<p class="lead">I studied Information Security, so I tend to ask how something breaks before I ask how it works.</p>
+						<p>That habit turned out to be the right one for AI engineering. A model writes code quickly, and it is confidently wrong at the same speed. I design what surrounds it: the spec it starts from, the graph it moves through, and the gate it can't talk its way past.</p>
+						<p>I graduated Cum Laude from the University of Southeastern Philippines and live in Davao City. Away from the keyboard it's motorcycles, music, PC building and coffee.</p>
 					</div>
-
-					<div class="about-skills">
-						<h3 class="skills-title">Technologies</h3>
-						<div class="skills-grid">
-							<div class="skill-category">
-								<h4>Frontend</h4>
-								<ul>
-									<li>React / Next.js</li>
-									<li>Angular</li>
-									<li>Vue.js</li>
-									<li>TypeScript</li>
-									<li>Tailwind CSS</li>
-									<li>Framer Motion</li>
-								</ul>
-							</div>
-							<div class="skill-category">
-								<h4>Backend</h4>
-								<ul>
-									<li>Node.js / Express</li>
-									<li>Sails.js</li>
-									<li>Laravel / PHP</li>
-									<li>Python / Flask</li>
-									<li>Redis</li>
-								</ul>
-							</div>
-							<div class="skill-category">
-								<h4>Database</h4>
-								<ul>
-									<li>PostgreSQL</li>
-									<li>MySQL</li>
-									<li>SQLite</li>
-									<li>Firebase</li>
-									<li>Supabase</li>
-									<li>Prisma ORM</li>
-									<li>Sequelize</li>
-									<li>Sails ORM (Waterline)</li>
-								</ul>
-							</div>
-							<div class="skill-category">
-								<h4>Tools</h4>
-								<ul>
-									<li>Git / GitHub</li>
-									<li>VS Code / Postman</li>
-									<li>Docker</li>
-									<li>Vercel</li>
-									<li>Vultr</li>
-									<li>Figma</li>
-								</ul>
-							</div>
-							<div class="skill-category">
-								<h4>APIs & Integrations</h4>
-								<ul>
-									<li>Stripe / PayMongo</li>
-									<li>Pusher WebSocket</li>
-									<li>Resend / Semaphore</li>
-								</ul>
-							</div>
-							<div class="skill-category">
-								<h4>AI & Automation</h4>
-								<ul>
-									<li>Claude Code</li>
-									<li>AI Agents</li>
-									<li>Prompt Engineering</li>
-								</ul>
-							</div>
-						</div>
-					</div>
+					<dl class="stack reveal">
+						<div><dt>AI engineering</dt><dd>Claude Code, multi-agent orchestration, MCP servers, hooks and gates, context engineering, agent memory, graphify, OpenTelemetry</dd></div><div><dt>Frontend</dt><dd>React, Next.js, Inertia, Vue, Angular, TypeScript, Tailwind CSS, Three.js, Framer Motion, Anime.js</dd></div><div><dt>Backend</dt><dd>Laravel, Node.js, Express, Sails.js, Django, Flask, Python, PHP, Redis</dd></div><div><dt>Data</dt><dd>PostgreSQL, PostGIS, MySQL, SQLite, Supabase, Firebase, Prisma, Sequelize</dd></div><div><dt>Quality</dt><dd>Pest, Vitest, Playwright, PHPStan, mutation testing, GitHub Actions</dd></div><div><dt>Cloud and services</dt><dd>Docker, Vercel, Vultr, Google Cloud, Stripe, PayMongo, Pusher, Resend, Semaphore</dd></div>
+					</dl>
 				</div>
 			</div>
 		</section>
 
-		<!-- Ventures Section -->
-		<section id="ventures" class="work ventures">
+		<section id="contact" class="contact" data-ground="crab">
 			<div class="container">
-				<div class="section-header">
-					<span class="section-label">02</span>
-					<h2 class="section-title">Ventures</h2>
-				</div>
-
-				<div class="projects-grid">
-					<article class="project-card featured">
-						<div class="project-image placeholder">
-							<i class="fas fa-layer-group"></i>
-						</div>
-						<div class="project-info">
-							<span class="project-type">Founder &middot; Now Taking Clients</span>
-							<h3 class="project-title">Galapagos Systems Inc.</h3>
-							<p class="project-description">
-								A software company I recently founded to build custom web applications and mobile apps for businesses.
-								From property listings and project tracking to sales pipelines and internal tools, Galapagos takes
-								ideas from discovery to deployment for clients in any industry.
-							</p>
-							<ul class="project-tech">
-								<li>Real Estate</li>
-								<li>Construction</li>
-								<li>Sales</li>
-								<li>Web Apps</li>
-								<li>Mobile Apps</li>
-								<li>Any Industry</li>
-							</ul>
-							<div class="project-links">
-								<a href="mailto:harolddaniel.dev@gmail.com?subject=Project%20inquiry%20%E2%80%94%20Galapagos%20Systems" class="project-link">
-									<i class="fas fa-envelope"></i>
-									<span>Start a Project</span>
-								</a>
-							</div>
-						</div>
-					</article>
-
-					<article class="project-card featured">
-						<div class="project-image placeholder">
-							<i class="fas fa-microchip"></i>
-						</div>
-						<div class="project-info">
-							<span class="project-type">Founder</span>
-							<h3 class="project-title">HCPC Technologies</h3>
-							<p class="project-description">
-								My technology venture, built and run solo, covering the business, product direction, and engineering
-								end to end.
-							</p>
-							<div class="project-links">
-								<a href="#contact" class="project-link">
-									<i class="fas fa-arrow-right"></i>
-									<span>Get in Touch</span>
-								</a>
-							</div>
-						</div>
-					</article>
-				</div>
-			</div>
-		</section>
-
-		<!-- Work Section -->
-		<section id="work" class="work">
-			<div class="container">
-				<div class="section-header">
-					<span class="section-label">03</span>
-					<h2 class="section-title">Featured Work</h2>
-				</div>
-
-				<div class="projects-grid">
-					<!-- Project: IPTCVD -->
-					<article class="project-card featured">
-						<div class="project-image placeholder">
-							<i class="fas fa-robot"></i>
-						</div>
-						<div class="project-info">
-							<span class="project-type">AI Engineering</span>
-							<h3 class="project-title">IPTCVD Pipeline</h3>
-							<p class="project-description">
-								A governed development pipeline for Claude Code that delivers output comparable to an established
-								team of software and web engineers, following modern engineering standards.
-							</p>
-							<ul class="project-tech">
-								<li>Shell</li>
-								<li>Claude Code</li>
-								<li>AI Agents</li>
-							</ul>
-							<div class="project-links">
-								<a href="https://github.com/harudayoo/IPTCVD-Pipeline" class="project-link" target="_blank" rel="noopener">
-									<i class="fab fa-github"></i>
-									<span>Source Code</span>
-								</a>
-							</div>
-						</div>
-					</article>
-
-					<!-- Project 1 -->
-					<article class="project-card">
-						<div class="project-image">
-							<img src="images/logo.png" alt="DRMD-ECT System">
-						</div>
-						<div class="project-info">
-							<span class="project-type">Enterprise Application</span>
-							<h3 class="project-title">DRMD-ECT Beneficiary System</h3>
-							<p class="project-description">
-								Enterprise payroll management system for disaster relief beneficiaries under DSWD Region XI.
-								Features real-time beneficiary tracking, automated payment processing, and comprehensive reporting.
-							</p>
-							<ul class="project-tech">
-								<li>Vue.js</li>
-								<li>PHP</li>
-								<li>MySQL</li>
-							</ul>
-							<div class="project-links">
-								<a href="https://github.com/harudayoo/DRMD-ECT-System" class="project-link" target="_blank" rel="noopener">
-									<i class="fab fa-github"></i>
-									<span>Source Code</span>
-								</a>
-							</div>
-						</div>
-					</article>
-
-					<!-- Project 2 -->
-					<article class="project-card">
-						<div class="project-image">
-							<img src="images/Logo2_v2.png" alt="Phoniphaleia Voting System">
-						</div>
-						<div class="project-info">
-							<span class="project-type">Security Research</span>
-							<h3 class="project-title">Phoniphaleia Voting System</h3>
-							<p class="project-description">
-								Secure voting system implementing Paillier's Homomorphic Encryption, Zero-Knowledge Proofs,
-								and Shamir's Secret Sharing for election integrity.
-							</p>
-							<ul class="project-tech">
-								<li>Python</li>
-								<li>Flask</li>
-								<li>Cryptography</li>
-							</ul>
-							<div class="project-links">
-								<a href="https://github.com/harudayoo/phoniphaleia-vs" class="project-link" target="_blank" rel="noopener">
-									<i class="fab fa-github"></i>
-									<span>Source Code</span>
-								</a>
-							</div>
-						</div>
-					</article>
-
-					<!-- Project 3 -->
-					<article class="project-card">
-						<div class="project-image placeholder">
-							<i class="fas fa-shield-halved"></i>
-						</div>
-						<div class="project-info">
-							<span class="project-type">Web Application</span>
-							<h3 class="project-title">SafeLagay</h3>
-							<p class="project-description">
-								Security-focused application with modern authentication, built with Next.js and TypeScript,
-								featuring Prisma ORM and PostgreSQL for robust data management.
-							</p>
-							<ul class="project-tech">
-								<li>Next.js</li>
-								<li>TypeScript</li>
-								<li>Prisma</li>
-							</ul>
-							<div class="project-links">
-								<a href="https://github.com/harudayoo" class="project-link" target="_blank" rel="noopener">
-									<i class="fab fa-github"></i>
-									<span>Source Code</span>
-								</a>
-							</div>
-						</div>
-					</article>
-
-					<!-- Project 4 -->
-					<article class="project-card">
-						<div class="project-image">
-							<img src="images/logo1.png" alt="Paul-AWS Payroll">
-						</div>
-						<div class="project-info">
-							<span class="project-type">Full Stack</span>
-							<h3 class="project-title">Paul-AWS Payroll</h3>
-							<p class="project-description">
-								Full-stack payroll management application for an Air-Water company in Davao,
-								built with Laravel backend and React frontend.
-							</p>
-							<ul class="project-tech">
-								<li>Laravel</li>
-								<li>React</li>
-								<li>PHP</li>
-							</ul>
-							<div class="project-links">
-								<a href="https://github.com/harudayoo/Paul-AWS" class="project-link" target="_blank" rel="noopener">
-									<i class="fab fa-github"></i>
-									<span>Source Code</span>
-								</a>
-							</div>
-						</div>
-					</article>
-
-					<!-- Project 5 -->
-					<article class="project-card">
-						<div class="project-image placeholder">
-							<i class="fab fa-react"></i>
-						</div>
-						<div class="project-info">
-							<span class="project-type">Web Application</span>
-							<h3 class="project-title">Eversun React CRUD</h3>
-							<p class="project-description">
-								A typed React CRUD application built at Eversun Software Corporation.
-							</p>
-							<ul class="project-tech">
-								<li>React</li>
-								<li>TypeScript</li>
-							</ul>
-							<div class="project-links">
-								<a href="https://github.com/harudayoo/Eversun-React-CRUD" class="project-link" target="_blank" rel="noopener">
-									<i class="fab fa-github"></i>
-									<span>Source Code</span>
-								</a>
-							</div>
-						</div>
-					</article>
-
-					<!-- Project 6 -->
-					<article class="project-card">
-						<div class="project-image placeholder">
-							<i class="fas fa-microchip"></i>
-						</div>
-						<div class="project-info">
-							<span class="project-type">Embedded / IoT</span>
-							<h3 class="project-title">Arduino IR Cabinet</h3>
-							<p class="project-description">
-								An Arduino-powered cabinet controlled with an infrared sensor, where the code meets real hardware.
-							</p>
-							<ul class="project-tech">
-								<li>C++</li>
-								<li>Arduino</li>
-							</ul>
-							<div class="project-links">
-								<a href="https://github.com/harudayoo/Arduino-IR-Cabinet" class="project-link" target="_blank" rel="noopener">
-									<i class="fab fa-github"></i>
-									<span>Source Code</span>
-								</a>
-							</div>
-						</div>
-					</article>
-				</div>
-
-				<div class="work-cta">
-					<a href="https://github.com/harudayoo" class="btn btn-outline" target="_blank" rel="noopener">
-						View All Projects <i class="fas fa-arrow-right"></i>
-					</a>
-				</div>
-			</div>
-		</section>
-
-		<!-- Contact Section -->
-		<section id="contact" class="contact">
-			<div class="container">
-				<div class="contact-content">
-					<div class="contact-info">
-						<span class="section-label">04</span>
-						<h2 class="contact-title">Let's work<br>together</h2>
-						<p class="contact-description">
-							Galapagos Systems Inc. is now taking on web and app development projects for any industry.
-							If you have a project in mind or just want to chat, feel free to reach out.
-						</p>
-						<a href="mailto:harolddaniel.dev@gmail.com" class="contact-email">
-							harolddaniel.dev@gmail.com
-						</a>
-					</div>
-
-					<div class="contact-links">
-						<a href="https://github.com/harudayoo" class="social-link" target="_blank" rel="noopener">
-							<i class="fab fa-github"></i>
-							<span>GitHub</span>
-							<i class="fas fa-arrow-up-right-from-square"></i>
-						</a>
-						<a href="https://linkedin.com/in/haxchiidev" class="social-link" target="_blank" rel="noopener">
-							<i class="fab fa-linkedin-in"></i>
-							<span>LinkedIn</span>
-							<i class="fas fa-arrow-up-right-from-square"></i>
-						</a>
-						<a href="mailto:harolddaniel.dev@gmail.com" class="social-link">
-							<i class="fas fa-envelope"></i>
-							<span>Email</span>
-							<i class="fas fa-arrow-up-right-from-square"></i>
-						</a>
-					</div>
-				</div>
+				<div class="hello" data-shape="hello" aria-hidden="true"></div>
+				<h2 class="contact-title">Tell me what you're building</h2>
+				<a href="mailto:harolddaniel.dev@gmail.com" class="contact-email">harolddaniel.dev@gmail.com</a>
+				<p class="contact-links">
+					<a href="https://github.com/harudayoo" target="_blank" rel="noopener">GitHub</a>
+					<a href="https://linkedin.com/in/haxchiidev" target="_blank" rel="noopener">LinkedIn</a>
+					<a href="https://github.com/galapagossystemsinc" target="_blank" rel="noopener">Galapagos Systems</a>
+				</p>
 			</div>
 		</section>
 	</main>
 
-	<!-- Footer -->
 	<footer class="footer">
 		<div class="container">
-			<p class="footer-text">
-				Designed & Built by <strong>Harold Daniel Cayan</strong>
-			</p>
-			<p class="footer-location">
-				<i class="fas fa-map-marker-alt"></i> Davao City, Philippines
-			</p>
+			<p>Designed and built by Harold Daniel Cayan in Davao City, Philippines.</p>
+			<button id="hoodBtn">How does this page work?</button>
 		</div>
 	</footer>
 
-	<!-- Scripts -->
-	<script>
-		// Loading Screen
-		window.addEventListener('load', () => {
-			const loader = document.getElementById('loader');
-			setTimeout(() => {
-				loader.classList.add('fade-out');
-				setTimeout(() => {
-					loader.style.display = 'none';
-				}, 500);
-			}, 1500);
-		});
+	<dialog id="hood" class="hood" aria-labelledby="hoodTitle">
+		<h2 id="hoodTitle">Under the hood</h2>
+		<ul>
+			<li><strong id="hPoints">0</strong> particles</li>
+			<li><strong id="hFps">0</strong> frames a second</li>
+			<li><strong id="hShape">portrait</strong> current shape</li>
+		</ul>
+		<p>The portrait, the graph, the island and the greeting are the same particles. Each one stores its place in all four shapes, and a small WebGL2 shader flies it from one to the next as you scroll. The whole field is a single draw call, with no 3D library.</p>
+		<p>The headlines use a variable font, so letters can really widen near your cursor. Anime.js runs the pipeline and the line drawings. If your device asks for less motion, all of it stays still.</p>
+		<button class="btn btn-primary" id="hoodClose">Close</button>
+	</dialog>
 
-		// Theme Toggle
-		const themeToggle = document.getElementById('themeToggle');
-		const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-
-		// Check for saved theme or system preference
-		function getTheme() {
-			const saved = localStorage.getItem('theme');
-			if (saved) return saved;
-			return prefersDark.matches ? 'dark' : 'light';
-		}
-
-		function setTheme(theme) {
-			document.documentElement.setAttribute('data-theme', theme);
-			localStorage.setItem('theme', theme);
-		}
-
-		// Initialize theme
-		setTheme(getTheme());
-
-		// Toggle theme
-		themeToggle.addEventListener('click', () => {
-			const current = document.documentElement.getAttribute('data-theme');
-			setTheme(current === 'dark' ? 'light' : 'dark');
-		});
-
-		// Listen for system theme changes
-		prefersDark.addEventListener('change', (e) => {
-			if (!localStorage.getItem('theme')) {
-				setTheme(e.matches ? 'dark' : 'light');
-			}
-		});
-
-		// Smooth scroll
-		document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-			anchor.addEventListener('click', function(e) {
-				e.preventDefault();
-				const target = document.querySelector(this.getAttribute('href'));
-				if (target) {
-					target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-					document.body.classList.remove('menu-open');
-				}
-			});
-		});
-
-		// Mobile menu toggle
-		const navToggle = document.querySelector('.nav-toggle');
-		navToggle.addEventListener('click', () => {
-			document.body.classList.toggle('menu-open');
-		});
-
-		// Close mobile menu when clicking a link
-		document.querySelectorAll('.mobile-link').forEach(link => {
-			link.addEventListener('click', () => {
-				document.body.classList.remove('menu-open');
-			});
-		});
-
-		// Navbar scroll effect
-		const nav = document.querySelector('.nav');
-		let lastScroll = 0;
-
-		window.addEventListener('scroll', () => {
-			const currentScroll = window.pageYOffset;
-
-			if (currentScroll > 100) {
-				nav.classList.add('scrolled');
-			} else {
-				nav.classList.remove('scrolled');
-			}
-
-			if (currentScroll > lastScroll && currentScroll > 500) {
-				nav.classList.add('hidden');
-			} else {
-				nav.classList.remove('hidden');
-			}
-
-			lastScroll = currentScroll;
-		});
-
-		// Active nav link on scroll
-		const sections = document.querySelectorAll('section[id]');
-		const navLinks = document.querySelectorAll('.nav-link');
-
-		window.addEventListener('scroll', () => {
-			let current = '';
-			sections.forEach(section => {
-				const sectionTop = section.offsetTop - 200;
-				if (window.pageYOffset >= sectionTop) {
-					current = section.getAttribute('id');
-				}
-			});
-
-			navLinks.forEach(link => {
-				link.classList.remove('active');
-				if (link.getAttribute('href') === `#${current}`) {
-					link.classList.add('active');
-				}
-			});
-		});
-
-		// Custom cursor
-		const cursorDot = document.querySelector('.cursor-dot');
-		const cursorOutline = document.querySelector('.cursor-outline');
-		const contactSection = document.querySelector('.contact');
-		const footerSection = document.querySelector('.footer');
-
-		// The dot snaps to the pointer; the outline eases toward it every frame.
-		// Smoothing is time-based so it feels the same at 60Hz and 144Hz.
-		// Centering lives in the transform so it holds at any circle size.
-		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-		let mouseX = 0, mouseY = 0, outlineX = 0, outlineY = 0;
-		let lastFrame = 0, cursorStarted = false;
-
-		function renderCursor(now) {
-			const dt = lastFrame ? Math.min(now - lastFrame, 64) : 16;
-			lastFrame = now;
-			const ease = reduceMotion.matches ? 1 : 1 - Math.exp(-dt / 55);
-			outlineX += (mouseX - outlineX) * ease;
-			outlineY += (mouseY - outlineY) * ease;
-			cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-			cursorOutline.style.transform = `translate3d(${outlineX}px, ${outlineY}px, 0) translate(-50%, -50%)`;
-			requestAnimationFrame(renderCursor);
-		}
-
-		window.addEventListener('mousemove', (e) => {
-			mouseX = e.clientX;
-			mouseY = e.clientY;
-
-			if (!cursorStarted) {
-				cursorStarted = true;
-				outlineX = mouseX;
-				outlineY = mouseY;
-				cursorDot.classList.add('ready');
-				cursorOutline.classList.add('ready');
-				requestAnimationFrame(renderCursor);
-			}
-
-			// Check if cursor is over contact or footer section (inverted background)
-			const contactRect = contactSection.getBoundingClientRect();
-			const footerRect = footerSection.getBoundingClientRect();
-			const isOverInverted =
-				(e.clientY >= contactRect.top && e.clientY <= contactRect.bottom) ||
-				(e.clientY >= footerRect.top && e.clientY <= footerRect.bottom);
-
-			if (isOverInverted) {
-				cursorDot.classList.add('inverted');
-				cursorOutline.classList.add('inverted');
-			} else {
-				cursorDot.classList.remove('inverted');
-				cursorOutline.classList.remove('inverted');
-			}
-		});
-
-		// Touch feedback: no cursor on touch screens, so taps ripple and drags leave a trail
-		function isOverInvertedAt(y) {
-			const contactRect = contactSection.getBoundingClientRect();
-			const footerRect = footerSection.getBoundingClientRect();
-			return (y >= contactRect.top && y <= contactRect.bottom) ||
-				(y >= footerRect.top && y <= footerRect.bottom);
-		}
-
-		function spawnTouchFx(className, x, y) {
-			const el = document.createElement('div');
-			el.className = `touch-fx ${className}`;
-			if (isOverInvertedAt(y)) el.classList.add('inverted');
-			el.style.setProperty('--x', `${x}px`);
-			el.style.setProperty('--y', `${y}px`);
-			el.addEventListener('animationend', () => el.remove(), { once: true });
-			document.body.appendChild(el);
-		}
-
-		let lastTrailX = 0, lastTrailY = 0;
-
-		window.addEventListener('touchstart', (e) => {
-			const t = e.touches[e.touches.length - 1];
-			spawnTouchFx('touch-ripple', t.clientX, t.clientY);
-			spawnTouchFx('touch-ripple echo', t.clientX, t.clientY);
-			spawnTouchFx('touch-tap', t.clientX, t.clientY);
-			lastTrailX = t.clientX;
-			lastTrailY = t.clientY;
-		}, { passive: true });
-
-		window.addEventListener('touchmove', (e) => {
-			const t = e.touches[0];
-			// Only drop a dot every ~16px so long swipes stay cheap
-			if (Math.hypot(t.clientX - lastTrailX, t.clientY - lastTrailY) < 16) return;
-			lastTrailX = t.clientX;
-			lastTrailY = t.clientY;
-			spawnTouchFx('touch-trail', t.clientX, t.clientY);
-		}, { passive: true });
-
-		// Cursor hover effect
-		const interactiveElements = document.querySelectorAll('a, button, .project-card');
-		interactiveElements.forEach(el => {
-			el.addEventListener('mouseenter', () => {
-				cursorOutline.classList.add('hover');
-			});
-			el.addEventListener('mouseleave', () => {
-				cursorOutline.classList.remove('hover');
-			});
-		});
-
-		// Intersection Observer for animations
-		const observerOptions = {
-			threshold: 0.1,
-			rootMargin: '0px 0px -50px 0px'
-		};
-
-		const observer = new IntersectionObserver((entries) => {
-			entries.forEach(entry => {
-				if (entry.isIntersecting) {
-					entry.target.classList.add('visible');
-				}
-			});
-		}, observerOptions);
-
-		document.querySelectorAll('.project-card, .about-text, .about-skills, .contact-info, .contact-links').forEach(el => {
-			observer.observe(el);
-		});
-	</script>
+	<script src="vendor/anime-4.5.0.umd.min.js"></script>
+	<script src="js/main.js"></script>
+	<script src="js/pipeline.js"></script>
+	<script src="js/field.js"></script>
 </body>
 </html>
