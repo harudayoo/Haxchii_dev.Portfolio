@@ -1,97 +1,45 @@
-# Harold Daniel Cayan | Portfolio
+# Harold Daniel Cayan, portfolio
 
-A modern, responsive portfolio website showcasing my work as a Full Stack Web Developer. Built with HTML5, CSS3, and JavaScript, featuring smooth animations and professional design.
+A single page about how I build software with AI agents, and what I've built. It is plain HTML, CSS and JavaScript with no build step.
 
-## About Me
+## What's on the page
 
-I'm Harold Daniel S. Cayan, a Full Stack Web Developer and IT Hardware & Software Specialist based in Davao City, Philippines. I hold a BS in Information Technology, Major in Information Security from the University of Southeastern Philippines (Cum Laude).
+- **One particle field, four shapes.** The portrait, the graph, the island and the greeting are the same particles. A small WebGL2 shader moves them from one shape to the next as you scroll, in a single draw call and without a 3D library.
+- **A pipeline you can run.** A simulation of [IPTCVD](https://github.com/harudayoo/IPTCVD-Pipeline), my delivery pipeline for coding agents. Send a feature through six gated phases, or try to skip the tests and watch the hooks refuse.
+- **A drum of projects.** On larger screens the projects sit on a 3D cylinder that turns as you scroll. Smaller screens get a plain stack.
+- **Colour that follows the section.** Each part of the page has its own ground colour, and the particles change with it.
+- **Light and dark themes.** The page follows your system until you choose.
 
-## Ventures
+If a device asks for less motion, the animation stays off. Without WebGL the portrait is a normal image and everything stays readable.
 
-- **Galapagos Systems Inc.** (Founder): a software company building web applications and mobile apps for clients in real estate, construction, sales, and any other industry.
-- **HCPC Technologies** (Founder)
+## Files
 
-## Features
+| Path | What it does |
+| --- | --- |
+| `index.html` | All the content |
+| `style.css` | Colours, type, layout and the drum's 3D |
+| `js/field.js` | The WebGL2 particle field |
+| `js/pipeline.js` | The pipeline simulation |
+| `js/main.js` | Theme, navigation, text motion, drum and cursor |
+| `vendor/` | Anime.js 4.5.0 |
+| `fonts/` | Anybody and Hanken Grotesk |
 
-- **Responsive Design** - Optimized for all devices and screen sizes
-- **Smooth Animations** - AOS (Animate On Scroll) library for engaging UX
-- **Professional UI/UX** - Clean design with gradient backgrounds and modern effects
-- **Performance Optimized** - Fast loading with efficient animations
-- **Cross-browser Compatible** - Works on all modern browsers
+## Run it locally
 
-## Technical Stack
-
-### Languages & Frameworks
-- JavaScript / TypeScript
-- React / Next.js
-- Angular
-- Vue.js
-- Node.js / Express / Sails.js
-- PHP / Laravel
-- Python / Flask / Django
-
-### Tools & Technologies
-- Git & GitHub
-- PostgreSQL / MySQL
-- Prisma / Sequelize / Sails ORM (Waterline)
-- Docker
-- Firebase / Supabase
-- Tailwind CSS
-- Vercel / GCP
-
-## Featured Projects
-
-### IPTCVD Pipeline
-A governed development pipeline for Claude Code that delivers output comparable to an established team of software and web engineers.
-- **Tech Stack:** Shell, Claude Code, AI Agents
-
-### DRMD-ECT Beneficiary System
-Enterprise payroll management system for disaster relief beneficiaries under DSWD Region XI.
-- **Tech Stack:** Vue.js, PHP, MySQL
-
-### Phoniphaleia Voting System
-Secure web-based voting system implementing cryptographic techniques for election integrity.
-- **Tech Stack:** Python, Flask, Cryptography
-
-### SafeLagay
-Security-focused application with modern authentication and data management.
-- **Tech Stack:** Next.js, TypeScript, Prisma, PostgreSQL
-
-### Paul-AWS Payroll System
-Full-stack payroll management application for an Air-Water company.
-- **Tech Stack:** Laravel, React, PHP
-
-### Eversun React CRUD
-A typed React CRUD application built at Eversun Software Corporation.
-- **Tech Stack:** React, TypeScript
-
-### Arduino IR Cabinet
-An Arduino-powered cabinet controlled with an infrared sensor.
-- **Tech Stack:** C++, Arduino
-
-## Getting Started
-
-1. Clone the repository:
 ```bash
-git clone https://github.com/harudayoo/Haxchii_dev.Portfolio.git
+python3 -m http.server 8000
 ```
 
-2. Open `index.html` in your browser or use a live server:
-```bash
-npx live-server
-```
+Then open `http://localhost:8000`.
+
+## Credits
+
+[Anime.js](https://animejs.com) is used under the MIT licence. The Anybody and Hanken Grotesk typefaces are used under the SIL Open Font License. The licence texts are next to the files.
 
 ## Contact
 
-- **Email:** harolddaniel.dev@gmail.com
-- **LinkedIn:** [linkedin.com/in/haxchiidev](https://linkedin.com/in/haxchiidev)
-- **GitHub:** [github.com/harudayoo](https://github.com/harudayoo)
-- **Location:** Davao City, Philippines
+[LinkedIn](https://linkedin.com/in/haxchiidev), [GitHub](https://github.com/harudayoo)
 
 ## License
 
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-**Made by Harold Daniel S. Cayan**
+This project is open source and available under the MIT License.
